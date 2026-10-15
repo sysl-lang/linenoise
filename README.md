@@ -3,6 +3,8 @@
 Line editing for a terminal REPL in [sysl](https://github.com/sysl-lang/sysl) — history, cursor
 movement, and the key bindings people expect from a prompt.
 
+*An independent sysl package for linenoise. It is not affiliated with or endorsed by linenoise's authors or trademark holders.*
+
 **Nothing has to be installed to use this.** linenoise is about 2,400 lines of C and this package
 carries them: sysl compiles a library's C as part of the build, so there is no `-l` flag, no
 `pkg-config`, and no build script anywhere in this repository. That is also why there is no `@link`
