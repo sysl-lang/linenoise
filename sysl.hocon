@@ -8,17 +8,17 @@
 // arrived against `sysl.sum`, and compiles it as more modules.
 //
 //     dependencies {
-//       linenoise { git = "github.com/sysl-lang/linenoise", version = "0.3.1" }
+//       linenoise { git = "github.com/sysl-lang/linenoise", version = "0.3.2" }
 //     }
 //
 // The coordinate is identity rather than a URL, so it carries no `https://`, and the version is the
-// tag `v0.3.1` on this repository. `build-lib` and `--lib` still work, but they are no longer the
+// tag `v0.3.2` on this repository. `build-lib` and `--lib` still work, but they are no longer the
 // only way in.
 
 package {
   name    = "linenoise"
-  version = "0.3.1"
-  sysl    = "0.6.0"
+  version = "0.3.2"
+  sysl    = "0.22.0"
 }
 
 // A terminal is the operating system's, and so is the file the history is saved to. linenoise also

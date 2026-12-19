@@ -27,7 +27,7 @@ module sh.sysl.linenoise.c
 
 // Read one line. **Answers storage `malloc`'d by linenoise**, which the caller must hand back with
 // `free` below, and `null` at end of input.
-extern "linenoise" linenoise(prompt: *u8) -> *u8
+extern "linenoise" linenoise(prompt: *const u8) -> *u8
 
 // `linenoiseFree`, which is the library's own `free` rather than the C library's — the point of it
 // being published is that a program need not have been linked against the same allocator.
@@ -39,10 +39,10 @@ extern "linenoiseFree" free(p: *u8)
 // and `set_max_len` answer 1 for success; `save` and `load` answer 0 for success and -1 for failure.
 // The module above turns both into `bool` and says so where a reader will see it.
 
-extern "linenoiseHistoryAdd" history_add(line: *u8) -> int
+extern "linenoiseHistoryAdd" history_add(line: *const u8) -> int
 extern "linenoiseHistorySetMaxLen" history_set_max_len(len: int) -> int
-extern "linenoiseHistorySave" history_save(path: *u8) -> int
-extern "linenoiseHistoryLoad" history_load(path: *u8) -> int
+extern "linenoiseHistorySave" history_save(path: *const u8) -> int
+extern "linenoiseHistoryLoad" history_load(path: *const u8) -> int
 
 // ## The terminal, and the two modes
 

@@ -1,7 +1,9 @@
 module sh.sysl.linenoise
 @tests
 
+import sh.sysl.linenoise.c
 import sysl.fs.{read_text, write_text, remove_file, exists}
+import sysl.slices.as_ptr
 
 // What this binding claims, run by `sysl test .`.
 //
@@ -183,3 +185,14 @@ the_switches_that_answer_nothing_are_bound_to_symbols_that_exist()
 
     clear_screen()
 end the_switches_that_answer_nothing_are_bound_to_symbols_that_exist
+
+// The header takes `const char *` for the line and the path, so the raw layer takes `*const u8`: a
+// literal's own storage, which is NUL-terminated and read-only, goes in without a copy.
+@test
+the_raw_calls_take_const_text()
+    val line: *const u8 = as_ptr("const line".bytes)
+    val path: *const u8 = as_ptr("/nonexistent-dir-for-linenoise/history".bytes)
+
+    assert_eq(c.history_add(line), 1)
+    assert_eq(c.history_save(path), -1, "an unwritable path is the -1 convention")
+    assert_eq(c.history_load(path), -1)
